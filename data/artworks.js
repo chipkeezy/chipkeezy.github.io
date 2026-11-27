@@ -23,17 +23,7 @@ price:"$200",
 status:"SOLD",
 featured:false
 },
-{
-title:"The Unyielding Horizon",
-image:"images/paintings/masai.jpeg",
-story:"Her unwavering gaze locks onto a point far beyond the canvas, holding a vast, unspoken landscape in a single, cinematic moment of stillness",
-medium:"Oil on Canvas",
-dimensions:"60 × 80 cm",
-year:"2026",
-price:"$200",
-status:"SOLD",
-featured:false
-},  
+
 {
 title:"Roots of the Peak",
 image:"images/paintings/boy.jpeg",
