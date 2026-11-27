@@ -1,22 +1,13 @@
-/*==================================================
-McDonald Simon Portfolio
-Cinematic Intro V1
-==================================================*/
-
-window.addEventListener("load", () => {
-
-    if (sessionStorage.getItem("introPlayed")) {
-
-        const intro = document.getElementById("intro");
-
-        if (intro) intro.remove();
-
+(() => {
+    const intro = document.getElementById("intro");
+    if (!window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+        if (sessionStorage.getItem("introPlayed")) return;
+        sessionStorage.setItem("introPlayed", "true");
+    } catch {
         return;
-
     }
-
-    sessionStorage.setItem("introPlayed", "true");
-
+    intro.hidden = false;
     const tl = gsap.timeline();
 
     gsap.set("#logoReveal", {
@@ -77,10 +68,10 @@ window.addEventListener("load", () => {
         ease: "power2.inOut",
         onComplete() {
 
-            document.getElementById("intro").remove();
+            intro.remove();
 
         }
 
     });
 
-});
+})();

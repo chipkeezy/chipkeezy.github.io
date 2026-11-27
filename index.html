@@ -43,7 +43,7 @@ content="images/hero.jpg">
 CINEMATIC INTRO
 ========================== -->
 
-<div id="intro">
+<div id="intro" hidden aria-hidden="true">
 
     <div class="intro-background"></div>
 
@@ -108,7 +108,7 @@ NAVBAR
 
             </a>
 
-            <button class="menu-btn">
+            <button type="button" class="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation">
 
                 <span></span>
 
@@ -123,7 +123,7 @@ NAVBAR
     </div>
 
 </header>
-<div class="mobile-menu">
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" inert>
 
     <a href="#">Home</a>
 
@@ -137,7 +137,7 @@ NAVBAR
 
     <a href="#commission">Commission</a>
 
-</div>
+</nav>
     
 <!-- =========================================
 HERO
@@ -233,7 +233,7 @@ alt="The Last Ember II">
 
 <small>Status</small>
 
-<strong class="SOLD">
+<strong>
 
 SOLD
 
@@ -292,11 +292,11 @@ strength is rarely loud.
 
 <a
 
-href="https://wa.me/255692973059?text=Hello%20McDonald,%20I%20am%20interested%20in%20The%20Last%20Ember%20II."
+href="https://wa.me/255692973059?text=Hello%20McDonald,%20I%20would%20like%20to%20commission%20a%20work%20inspired%20by%20The%20Last%20Ember%20II."
 
 class="btn gold">
 
-Acquire Artwork
+Request a Similar Commission
 
 </a>
 
@@ -331,6 +331,23 @@ COLLECTION
         </div>
 
         <div id="gallery-grid"></div>
+        <template id="art-card-template">
+            <article class="art-card">
+                <div class="art-image">
+                    <img loading="lazy" alt="">
+                    <span class="art-status"></span>
+                </div>
+                <div class="art-content">
+                    <h3></h3>
+                    <p></p>
+                    <div class="art-details">
+                        <div><small>Dimensions</small><strong class="art-size"></strong></div>
+                        <div><small>Year</small><strong class="art-year"></strong></div>
+                    </div>
+                    <button type="button" class="view-artwork">View Artwork →</button>
+                </div>
+            </article>
+        </template>
 
     </div>
 
@@ -593,7 +610,7 @@ I'd love to hear from you.
 
 <p>
 
-mcchipkeezy@gmail.com
+<a href="mailto:mcchipkeezy@gmail.com">mcchipkeezy@gmail.com</a>
 
 </p>
 
@@ -605,7 +622,7 @@ mcchipkeezy@gmail.com
 
 <p>
 
-@mc_ndokeji
+<a href="https://www.instagram.com/mc_ndokeji/">@mc_ndokeji</a>
 
 </p>
 
@@ -617,7 +634,7 @@ mcchipkeezy@gmail.com
 
 <p>
 
-+255 692 973 059
+<a href="https://wa.me/255692973059">+255 692 973 059</a>
 
 </p>
 
@@ -638,7 +655,7 @@ FOOTER
 
 <div class="container footer-content">
 
-<img src="images/logo.png" class="footer-logo">
+<img src="images/logo.png" class="footer-logo" alt="McDonald Simon">
 
 <p>
 
@@ -661,17 +678,17 @@ Visual Artist · Tanzania
 MUSEUM VIEWER
 ==========================================-->
 
-<div id="viewer" class="viewer">
+<dialog id="viewer" class="viewer" aria-labelledby="viewerTitle">
 
-    <div class="viewer-overlay"></div>
+
 
     <div class="viewer-window">
 
-        <button class="close-viewer">&times;</button>
+        <button class="close-viewer" aria-label="Close artwork" autofocus>&times;</button>
 
         <div class="viewer-image">
 
-            <img id="viewerImg" src="" alt="">
+            <img id="viewerImg" alt="">
 
         </div>
 
@@ -721,7 +738,7 @@ Acquire This Original
 
     </div> <!-- viewer-window -->
 
-</div> <!-- viewer -->
+</dialog> <!-- viewer -->
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>

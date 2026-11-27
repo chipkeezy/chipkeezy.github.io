@@ -1,161 +1,13 @@
-/*==================================================
-McDonald Simon Portfolio V3
-Gallery Engine
-==================================================*/
-
-gsap.registerPlugin(ScrollTrigger);
-
-/*=========================================
-CINEMATIC INTRO V2
-=========================================*/
-
-window.addEventListener("load",()=>{
-
-const tl=gsap.timeline();
-
-gsap.set("#brushReveal",{
-
-scale:.9,
-
-opacity:0
-
-});
-
-gsap.set("#logoReveal",{
-
-opacity:0,
-
-scale:.8
-
-});
-
-tl.to("#brushReveal",{
-
-opacity:1,
-
-duration:.6
-
-})
-
-.fromTo(
-
-"#brushReveal",
-
-{
-
-drawSVG:"0%"
-
-},
-
-{
-
-drawSVG:"100%",
-
-duration:2,
-
-ease:"power2.inOut"
-
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if (window.gsap && window.ScrollTrigger && !reduceMotion.matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray("section:not(.hero)").forEach(section => {
+        gsap.from(section, {
+            opacity: 0, y: 40, duration: 0.8,
+            scrollTrigger: { trigger: section, start: "top 95%", once: true }
+        });
+    });
 }
-
-)
-
-.to(".intro-light",{
-
-opacity:1,
-
-duration:1
-
-},"-=1.2")
-
-.to("#logoReveal",{
-
-opacity:1,
-
-scale:1,
-
-duration:.9,
-
-ease:"back.out(1.8)"
-
-},"-=1")
-
-.to("#logoReveal",{
-
-scale:1.05,
-
-repeat:1,
-
-yoyo:true,
-
-duration:.8
-
-})
-
-.to("#intro",{
-
-opacity:0,
-
-duration:1,
-
-delay:.5,
-
-onComplete(){
-
-document.getElementById("intro").remove();
-
-}
-
-});
-
-});
-/*=========================================
-NAVBAR
-=========================================*/
-
-const navbar=document.querySelector(".navbar");
-
-window.addEventListener("scroll",()=>{
-
-navbar.classList.toggle(
-
-"scrolled",
-
-window.scrollY>50
-
-);
-
-});
-
-/*=========================================
-SCROLL REVEALS
-=========================================*/
-
-gsap.utils.toArray("section").forEach(section=>{
-
-gsap.from(section,{
-
-opacity:0,
-
-y:80,
-
-duration:1,
-
-scrollTrigger:{
-
-trigger:section,
-
-start:"top 85%"
-
-}
-
-});
-
-});
-
-
-/*==================================================
-AUTOMATIC FEATURED ARTWORK
-==================================================*/
 
 const featured = artworks.find(a => a.featured);
 
@@ -167,7 +19,9 @@ document.querySelector(".featured-image img").src = featured.image;
 
 document.querySelector(".featured-image img").alt = featured.title;
 
-document.querySelector(".featured-story").textContent = featured.story;
+document.querySelector(".featured-story").textContent = featured.story || "";
+document.querySelector("#featured .section-header p").hidden = true;
+setArtworkLink(document.querySelector("#featured .btn"), featured);
 
 const labels = document.querySelectorAll(".museum-label .label strong");
 
@@ -184,7 +38,7 @@ HERO PARALLAX
 
 const hero=document.querySelector(".hero");
 
-if(window.innerWidth>900){
+if(matchMedia("(min-width: 901px) and (hover: hover)").matches && !reduceMotion.matches){
 
 window.addEventListener("mousemove",(e)=>{
 
@@ -198,27 +52,28 @@ hero.style.backgroundPosition=`calc(50% + ${x}px) calc(50% + ${y}px)`;
 
 }
 
-/*=========================================
-MOBILE MENU
-=========================================*/
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const menuBtn = document.querySelector(".menu-btn");
-    const mobileMenu = document.querySelector(".mobile-menu");
-
-    if (!menuBtn || !mobileMenu) return;
-
-    menuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("active");
-        menuBtn.classList.toggle("active");
-    });
-
-    document.querySelectorAll(".mobile-menu a").forEach(link => {
-        link.addEventListener("click", () => {
-            mobileMenu.classList.remove("active");
-            menuBtn.classList.remove("active");
-        });
-    });
-
+const menuButton = document.querySelector(".menu-btn");
+const menu = document.querySelector(".mobile-menu");
+function setMenu(open) {
+    menu.classList.toggle("active", open);
+    menu.inert = !open;
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+menuButton.addEventListener("click", () => setMenu(menu.inert));
+menu.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !menu.inert) {
+        setMenu(false);
+        menuButton.focus();
+    }
+});
+matchMedia("(max-width: 900px)").addEventListener("change", () => setMenu(false));
+document.addEventListener("click", event => {
+    if (!menu.inert && !menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+    if (!menu.inert && !menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
 });
