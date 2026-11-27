@@ -47,7 +47,7 @@ featured:false
 },
 {
 title:"Vewe",
-image:"images/paintings/vewe.jpeg",
+image:"images/vewe.jpeg",
 medium:"Oil on Canvas",
 dimensions:"60 × 80 cm",
 year:"2026",
