@@ -54,5 +54,15 @@ year:"2026",
 price:"$200",
 status:"AVAILABLE",
 featured:false
-},  
+},
+{
+title:"Culture",
+image:"images/culture.jpeg",
+medium:"Oil on Canvas",
+dimensions:"60 × 80 cm",
+year:"2026",
+price:"$200",
+status:"AVAILABLE",
+featured:false
+},    
 ];
